@@ -1,0 +1,39 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+    /** The question shown on the toggle row. */
+    question: string;
+}
+
+const { question } = Astro.props;
+---
+
+<div
+    x-data="{ open: false }"
+    class="border-b border-neutral-700"
+>
+    <button
+        type="button"
+        @click="open = !open"
+        :aria-expanded="open"
+        class="flex w-full items-center justify-between gap-4 py-5 text-left"
+    >
+        <span class="text-lg font-semibold text-white">
+            {question}
+        </span>
+        <span
+            class="flex-shrink-0 text-neutral-500 transition-transform"
+            :class="{ 'rotate-180': open }"
+        >
+            <Icon name="fa6-solid:chevron-down" class="w-4 h-4" />
+        </span>
+    </button>
+    <div
+        x-show="open"
+        x-cloak
+        class="pb-5 text-neutral-300"
+    >
+        <slot />
+    </div>
+</div>

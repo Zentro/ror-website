@@ -1,132 +1,163 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import OSDownloadCard from '../components/OSDownloadCard.astro';
-import bgBoatSunset from '../assets/background-boat-sunset.jpg';
+import Layout from "../layouts/Layout.astro";
+import HeroComponent from "../components/layout/Hero.astro";
+import DownloadCard from "../components/ui/DownloadCard.astro";
+import IconCard from "../components/ui/IconCard.astro";
+import Alert from "../components/ui/Alert.astro";
+import Cta from "../components/layout/Cta.astro";
+import { Icon } from "astro-icon/components";
+import heroBg from "../assets/img1.png";
 
-interface Release {
-  rel: string;
-  url: string;
-}
+const version = "2026.01";
 
-interface Releases {
-  windows_release?: Release[];
-  linux_release?: Release[];
-}
+const platforms = [
+    {
+        name: "Windows",
+        icon: "fa6-brands:windows",
+        note: "Requires Windows 7 or newer, 64-bit only.",
+        options: [
+            { label: "Installer", icon: "fa6-solid:download", href: "#", recommended: true },
+            { label: "Portable (.zip)", icon: "fa6-solid:box-archive", href: "#" },
+            { label: "itch.io", icon: "fa6-brands:itch-io", href: "#" },
+        ],
+    },
+    {
+        name: "Linux",
+        icon: "fa6-brands:linux",
+        note: "Requires a modern 64-bit Linux distribution.",
+        options: [
+            { label: "Portable (.zip)", icon: "fa6-solid:box-archive", href: "#", recommended: true },
+            { label: "itch.io", icon: "fa6-brands:itch-io", href: "#" },
+            { label: "Snap Package", icon: "fa6-brands:ubuntu", href: "#" },
+            { label: "AUR Package", icon: "fa6-brands:linux", href: "#" },
+        ],
+    },
+];
 
-let releases: Releases = {};
-try {
-  const response = await fetch('https://api.rigsofrods.org/releases');
-  if (response.ok) {
-    releases = await response.json();
-  }
-} catch {
-  // API unavailable at build time — will show fallback
-}
+const requirements = [
+    { icon: "fa6-solid:desktop", label: "OS", value: "Windows 10 (64-bit) or a modern Linux distribution" },
+    { icon: "fa6-solid:microchip", label: "Processor", value: "Dual-core CPU, 2.0 GHz or faster" },
+    { icon: "fa6-solid:cube", label: "Memory", value: "4 GB RAM" },
+    { icon: "fa6-solid:download", label: "Graphics", value: "OpenGL 3.3 capable GPU (dedicated recommended)" },
+    { icon: "fa6-solid:box-archive", label: "Storage", value: "2 GB available space" },
+];
 ---
 
-<Layout title="Download Center | Rigs of Rods">
-  <div class="container download">
-    <div
-      class="section-header"
-      style={`background-image: url(${bgBoatSunset.src})`}
-    >
-      <div class="section-header-title">Download Center</div>
-    </div>
+<Layout
+    title="Download | Rigs of Rods"
+    description="Download Rigs of Rods for Windows and Linux. Free and open source — available on itch.io, as a Snap package, and from the AUR."
+>
+    <HeroComponent
+        title="Download Rigs of Rods"
+        subtitle={`Released on: Tuesday, 2 June 2026, version ${version}.`}
+        image={heroBg}
+        size="large"
+        links={[
+            { text: "Read the Release Notes", href: "#" },
+        ]}
+    />
 
-    <div class="card">
-      <div class="card-body">
-        <div class="row g-2">
-          {releases.windows_release && releases.windows_release.length > 0 && (
-            <div class="col-md-4">
-              <OSDownloadCard title="Windows" items={releases.windows_release} />
-            </div>
-          )}
-          {releases.linux_release && releases.linux_release.length > 0 && (
-            <div class="col-md-4">
-              <OSDownloadCard title="Linux" items={releases.linux_release} />
-            </div>
-          )}
-          {(!releases.windows_release && !releases.linux_release) && (
-            <div class="col-12">
-              <p>
-                Download the latest release from
-                <a href="https://github.com/RigsOfRods/rigs-of-rods/releases">GitHub Releases</a>.
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div class="row py-2 mt-2 g-4">
-          <div class="col-md-6">
-            <div class="infocard">
-              See what&apos;s new in the latest release of Rigs of Rods by reading the
-              <a href="https://forum.rigsofrods.org/forums/announcements.44/">release notes</a>.
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="infocard">
-              If you&apos;re new, it&apos;s recommended you read our
-              <a href="https://docs.rigsofrods.org/gameplay/beginners-guide/">guide on getting started</a>.
-            </div>
-          </div>
-          <div class="col">
-            <div class="infocard">
-              Rigs of Rods is evolving everyday. Try
-              <a href="https://forum.rigsofrods.org/threads/ror-development-builds-for-windows-and-linux.696/">development builds</a>.
-            </div>
-          </div>
-        </div>
-
-        <div class="row py-4 g-4 mt-2">
-          <div class="col-md-4">
-            <h5 class="card-title">System requirements</h5>
-            <ul class="list-unstyled">
-              <li><strong>OS:</strong> Windows 7 64-bit or Greater</li>
-              <li><strong>Processor:</strong> Intel Core 2 Duo or AMD Athlon 64 X2</li>
-              <li><strong>Memory</strong>: 4 GB RAM</li>
-              <li><strong>Graphics</strong>: GeForce 8600GT or AMD Radeon 3650</li>
-              <li><strong>Storage</strong>: 5 GB available space</li>
-            </ul>
-          </div>
-          <div class="col-md-4">
-            <h5 class="card-title">Previous releases</h5>
-            <p class="card-text">
-              If you would like to try out older versions of Rigs of Rods, they are
-              <a href="https://sourceforge.net/projects/rigsofrods/files/rigsofrods/museum/">available for download</a>.
-              However, versions older than the current release are not supported.
+    <!-- Platforms -->
+    <section>
+        <div class="py-12 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <h2
+                class="text-3xl font-bold tracking-tight text-white"
+            >
+                Choose your platform
+            </h2>
+            <p class="mt-2 text-neutral-300">
+                Rigs of Rods {version} is available for the platforms below.
             </p>
-          </div>
-          <div class="col-md-4">
-            <h5 class="card-title">Compile from source</h5>
-            <p class="card-text">
-              The Rigs of Rods code repository can be found on GitHub. From there, it is recommended to
-              <a href="https://github.com/RigsOfRods/rigs-of-rods/wiki/Compile-(Windows)">read our guide</a>
-              on compiling Rigs of Rods from source.
-            </p>
-          </div>
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+                {
+                    platforms.map((platform) => (
+                        <DownloadCard
+                            name={platform.name}
+                            icon={platform.icon}
+                            note={platform.note}
+                            options={platform.options}
+                        />
+                    ))
+                }
+            </div>
+
+            <div class="mt-6">
+                <Alert variant="warning" title="Limited macOS support">
+                    There is currently no macOS build of Rigs of Rods. Support
+                    may come in a future release. Do not trust any website that
+                    claims to offer the latest version for Mac; those downloads
+                    are not official and may be unsafe. Older version may work 
+                    on macOS, but they are not supported and are greatly outdated.
+                </Alert>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
+    </section>
+
+    <!-- Insider Builds -->
+    <Cta
+        title="Rigs of Rods Insider Builds"
+        subtitle="Want the bleeding edge? Insider Builds are automatically generated from the latest development code, packed with the newest features and fixes before they reach a stable release. They are less tested, so expect the occasional rough edge."
+        buttonText="Get Insider Builds"
+        buttonHref="#"
+        buttonIcon="fa6-solid:flask"
+    />
+
+    <!-- Older versions & source -->
+    <section>
+        <div class="py-12 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <div class="grid gap-6 sm:grid-cols-2">
+                <IconCard
+                    icon="fa6-solid:clock-rotate-left"
+                    title="Older Versions"
+                    linkText="Browse older versions"
+                    linkHref="#"
+                >
+                    Need a previous release? Browse and download earlier versions
+                    of Rigs of Rods from the archive.
+                </IconCard>
+                <IconCard
+                    icon="fa6-solid:code-branch"
+                    title="Source Code"
+                    linkText="View on GitHub"
+                    linkHref="https://github.com/RigsOfRods/rigs-of-rods"
+                    external
+                >
+                    Rigs of Rods is fully open source. Get the code, build it
+                    yourself, or contribute on GitHub.
+                </IconCard>
+            </div>
+        </div>
+    </section>
+
+    <!-- System requirements -->
+    <section class="bg-neutral-900">
+        <div class="py-12 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <h2
+                class="text-3xl font-bold tracking-tight text-white"
+            >
+                System requirements
+            </h2>
+            <p class="mt-2 text-neutral-300">
+                The minimum hardware needed to run Rigs of Rods.
+            </p>
+            <dl class="mt-8 max-w-3xl divide-y divide-neutral-700">
+                {
+                    requirements.map((req) => (
+                        <div class="flex items-start gap-4 py-4">
+                            <Icon
+                                name={req.icon}
+                                class="mt-1 w-5 h-5 flex-shrink-0 text-primary"
+                            />
+                            <dt class="w-32 flex-shrink-0 font-semibold text-white">
+                                {req.label}
+                            </dt>
+                            <dd class="text-neutral-300">
+                                {req.value}
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </div>
+    </section>
 </Layout>
-
-<style lang="scss">
-  @use '../styles/vars' as *;
-
-  .infocard {
-    background-color: rgba($primary, 0.1);
-    padding: 1em;
-    font-size: 1.4rem;
-    text-align: center;
-    border-radius: 0.25rem;
-    color: #fff;
-  }
-
-  .download {
-    margin-bottom: 50px;
-
-    .card {
-      background-color: #262626;
-    }
-  }
-</style>

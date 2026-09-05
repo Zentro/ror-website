@@ -1,221 +1,184 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import LatestNewsCard from '../components/LatestNewsCard.astro';
-import TrailerModal from '../components/TrailerModal.astro';
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import HeroComponent from "../components/layout/Hero.astro";
+import Button from "../components/ui/Button.astro";
+import ArticleCard from "../components/ui/ArticleCard.astro";
+import FeatureSplit from "../components/ui/FeatureSplit.astro";
+import Card from "../components/ui/Card.astro";
+import Cta from "../components/layout/Cta.astro";
+import heroBg from "../assets/banner.png";
+import ctaBg from "../assets/background-bluedaf.png";
+import featPhysics from "../assets/background-dodge.jpg";
+import featMultiplayer from "../assets/background-truckrally.png";
+import featTerrains from "../assets/background-rockcrawling.png";
+import featFlight from "../assets/background-helicopter.png";
+import featBuoyancy from "../assets/background-boat-sunset.jpg";
+import featScripting from "../assets/background-car.png";
 
-import bgRockcrawling from '../assets/background-rockcrawling.png';
-import bgTruckRally from '../assets/background-truckrally.png';
-import bgSunset from '../assets/background-sunset.png';
-import bgHelicopter from '../assets/background-helicopter.png';
+const posts = (await getCollection("blog")).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const [featured, ...rest] = posts;
+const sidePosts = rest.slice(0, 3);
 
-interface Announcement {
-  id: number;
-  title: string;
-  date: string;
-  author: string;
-  author_url: string;
-  url: string;
-  avatar_url: string;
-}
-
-// Fetch latest announcements from the API at build time
-let announcements: Announcement[] = [];
-try {
-  const res = await fetch('https://api.rigsofrods.org/announcements');
-  if (res.ok) {
-    const data: Announcement[] = await res.json();
-    announcements = data.slice(0, 3);
-  }
-} catch (_) {
-  // API unavailable at build time — section will be empty
-}
-
-const base = import.meta.env.BASE_URL;
-const normalizedBase = base.endsWith('/') ? base : base + '/';
+const fmtDate = (date: Date) =>
+    date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+    });
 ---
 
 <Layout
-  title="Rigs of Rods Soft-body Physics Simulator"
-  description="Rigs of Rods is a free and open source vehicle simulator that uses soft-body physics to simulate the motion destruction and deformation of vehicles."
+    title="Rigs of Rods Soft-body Physics Simulator"
+    description="Rigs of Rods is a free and open source vehicle simulator that uses soft-body physics to simulate the motion destruction and deformation of vehicles."
 >
-  <div class="home">
-    <main
-      class="hero hero-md"
-      role="main"
-      style={`background-image: url(${bgRockcrawling.src})`}
+    <HeroComponent
+        title="A Sandbox Shaped by the Community"
+        subtitle="Rigs of Rods is community-driven, open source, and dedicated to customization, feature development, and mods of every kind."
+        image={heroBg}
+        size="large"
     >
-      <div class="hero-overlay">
-        <div class="hero-body">
-          <div class="container">
-            <div class="row align-items-lg-center">
-              <div class="col-md-8 order-md-1 col-lg-7">
-                <h1 class="hero-title mb-2">Free, open source, forever</h1>
-                <p class="hero-subtitle mb-2">
-                  Rigs of Rods is a free and open source vehicle simulator that
-                  uses soft-body physics to simulate the motion destruction and
-                  deformation of vehicles.
-                </p>
-                <a
-                  href={`${normalizedBase}download`}
-                  class="btn btn-secondary btn-lg px-4 mt-4 mb-3 me-3 shadow border-0"
-                >
-                  <i class="fas fa-download" style="padding-right: 0.5em;"></i>
-                  Download
-                </a>
-                <button
-                  data-bs-toggle="modal"
-                  data-bs-target="#trailerModal"
-                  class="btn btn-primary btn-lg px-4 mt-4 mb-3 me-3 shadow border-0"
-                >
-                  <i class="fas fa-video" style="padding-right: 0.5em;"></i>
-                  Trailer
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <section id="latest-news" style="background-color: #262626">
-      <div class="container">
-        <h2 class="section-title py-4">Latest news</h2>
-        <div class="latest-news-body">
-          <div class="row">
-            {announcements.map(announcement => (
-              <div class="col-12 col col-lg-6 col-xl-4">
-                <LatestNewsCard
-                  title={announcement.title}
-                  date={announcement.date}
-                  author={announcement.author}
-                  author_link={announcement.author_url}
-                  post_link={announcement.url}
-                  avatar_url={announcement.avatar_url}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
+        <Button
+            href="/download"
+            variant="primary"
+            size="lg"
+            icon="fa6-solid:download"
+        >
+            Download Latest (2026.01)
+        </Button>
+        <Button href="#whats-new" variant="outline" size="lg">
+            What's New
+        </Button>
+    </HeroComponent>
     <section>
-      <div class="container">
-        <div class="feature-item">
-          <div class="row py-md-4">
-            <div class="col-12 col-lg-6 mt-4 my-lg-auto">
-              <h4 class="feature-title">The Free &amp; Open Source Vehicle Simulator</h4>
-              <p class="feature-text">
-                Rigs of Rods is a free and open-source vehicle simulator. It allows for the accurate physical simulation of a flexible soft-body object which entirely depends on the physical construction of what you make.
-              </p>
+        <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <div class="max-w-screen-md mb-6">
+                <h2
+                    class="text-4xl tracking-tight font-extrabold text-white"
+                >
+                    Latest news
+                </h2>
             </div>
-            <div class="col-12 col-lg-6 feature-img mx-auto my-auto">
-              <img src={bgTruckRally.src} alt="Truck rally" />
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <ArticleCard
+                    orientation="vertical"
+                    title={featured.data.title}
+                    href={`/blog/${featured.id}`}
+                    image={featured.data.cover}
+                    imageAlt={featured.data.title}
+                    date={fmtDate(featured.data.date)}
+                    description={featured.data.description}
+                />
+                <div class="flex flex-col gap-6">
+                    {
+                        sidePosts.map((post) => (
+                            <ArticleCard
+                                orientation="horizontal"
+                                title={post.data.title}
+                                href={`/blog/${post.id}`}
+                                image={post.data.cover}
+                                imageAlt={post.data.title}
+                                date={fmtDate(post.data.date)}
+                                description={post.data.description}
+                            />
+                        ))
+                    }
+                </div>
             </div>
-          </div>
+            <div class="mt-10 flex justify-center">
+                <Button
+                    href="/blog"
+                    variant="secondary"
+                    size="md"
+                    icon="fa6-solid:arrow-right"
+                >
+                    More news
+                </Button>
+            </div>
         </div>
-        <div class="feature-item">
-          <div class="row py-md-4">
-            <div class="col-12 col-lg-6 mt-4 my-lg-auto">
-              <h4 class="feature-title">Your World, Your Creations</h4>
-              <p class="feature-text">
-                Put your ideas into Rigs of Rods with ease! Our documentation is always up-to-date, with plenty of helpful tutorials written by community members to help you start.
-              </p>
-            </div>
-            <div class="col-12 col-lg-6 feature-img mx-auto my-auto">
-              <img src={bgSunset.src} alt="Sunset scene" />
-            </div>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="row py-md-4">
-            <div class="col-12 col-lg-6 mt-4 my-lg-auto">
-              <h4 class="feature-title">Play, With Friends</h4>
-              <p class="feature-text">
-                Play Rigs of Rods &ndash; with your friends! Enjoy what you do in single player but with up to 64 other players in a public lobby or your own private server.
-              </p>
-            </div>
-            <div class="col-12 col-lg-6 feature-img mx-auto my-auto">
-              <img src={bgHelicopter.src} alt="Helicopter" />
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
-
-    <TrailerModal />
-  </div>
+    <section>
+        <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <div class="max-w-screen-md mb-6">
+                <h2
+                    class="text-4xl tracking-tight font-extrabold text-white"
+                >
+                    Features
+                </h2>
+            </div>
+            <div class="space-y-12 lg:space-y-20">
+                <FeatureSplit
+                    title="Soft-body Physics"
+                    image={featPhysics}
+                    imageAlt="Soft-body Physics"
+                    description="Every vehicle is built from interconnected nodes and beams, simulated in real time for uniquely realistic motion, deformation, and destruction."
+                    bullets={[
+                        "True structural deformation and damage",
+                        "No canned animations — physics decides everything",
+                        "Drive, crash, and watch it all crumple",
+                    ]}
+                />
+                <FeatureSplit
+                    title="Multiplayer"
+                    image={featMultiplayer}
+                    imageAlt="Multiplayer"
+                    reverse
+                    description="Jump online and play together. Meet up on community servers to drive, race, and cause mayhem with players from around the world."
+                    bullets={[
+                        "Public and private community servers",
+                        "Real-time chat and coordination",
+                        "Share the chaos with friends",
+                    ]}
+                />
+                <FeatureSplit
+                    title="Terrains"
+                    image={featTerrains}
+                    imageAlt="Terrains"
+                    description="Explore a huge variety of community-made worlds, from sprawling off-road courses to detailed cities — or build and share your own."
+                    bullets={[
+                        "Hundreds of community-made maps",
+                        "Open landscapes, cities, and trails",
+                        "Powerful tools to craft your own",
+                    ]}
+                />
+            </div>
+            <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card
+                    title="Advanced Flight Model"
+                    href="#"
+                    image={featFlight}
+                    imageAlt="Advanced Flight Model"
+                >
+                    Fly fixed-wing aircraft and helicopters with a detailed
+                    aerodynamics simulation.
+                </Card>
+                <Card
+                    title="Buoyancy Model"
+                    href="#"
+                    image={featBuoyancy}
+                    imageAlt="Buoyancy Model"
+                >
+                    Take to the water with realistic buoyancy for boats and
+                    amphibious vehicles.
+                </Card>
+                <Card
+                    title="AngelScript Scripting"
+                    href="#"
+                    image={featScripting}
+                    imageAlt="AngelScript Scripting"
+                >
+                    Extend and customize gameplay with the powerful AngelScript
+                    engine.
+                </Card>
+            </div>
+        </div>
+    </section>
+    <Cta
+        title="Your Ideas. Your Mods. Your Project."
+        buttonText="Download Rigs of Rods"
+        buttonHref="/download"
+        image={ctaBg}
+    />
 </Layout>
-
-<style lang="scss">
-  @use '../styles/vars' as *;
-
-  //
-  // Hero
-  //
-  .hero {
-    display: flex;
-    align-items: stretch;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    color: $hero-color;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    &.hero-sm .hero-body { padding: $hero-body-padding-sm; }
-    &.hero-md .hero-body { padding: $hero-body-padding-md; }
-    &.hero-lg .hero-body { padding: $hero-body-padding-lg; }
-  }
-
-  .hero-title {
-    margin-bottom: $hero-spacer-y;
-    font-weight: bold;
-    color: $white;
-  }
-
-  .hero-subtitle {
-    font-size: 1.2em;
-    margin-top: $hero-spacer-y;
-  }
-
-  // Negative margin hack — navbar is 60px; hero sits behind it
-  .hero {
-    margin-top: -60px;
-    height: 550px;
-    position: sticky;
-  }
-
-  .hero-overlay {
-    height: 550px;
-    background-color: rgba(18, 50, 74, 0.5);
-    backdrop-filter: blur(5px);
-  }
-
-  .hero-body {
-    flex-grow: 1;
-    flex-shrink: 0;
-    padding: $hero-body-padding;
-    margin-top: 60px;
-  }
-
-  .feature-item {
-    align-items: center;
-    font-size: 1.1em;
-    margin: 0 auto;
-    padding: 30px 0;
-  }
-
-  .feature-img img {
-    max-width: 100%;
-  }
-
-  .feature-item:nth-child(even) {
-    flex-direction: row-reverse;
-
-    .feature-body {
-      padding-left: 60px;
-    }
-  }
-</style>

@@ -1,0 +1,54 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+    title: string;
+    description: string;
+    bullets?: string[];
+    image: ImageMetadata;
+    imageAlt?: string;
+    /** When true, the image sits on the right instead of the left (for alternating rows). */
+    reverse?: boolean;
+}
+
+const {
+    title,
+    description,
+    bullets = [],
+    image,
+    imageAlt = "",
+    reverse = false,
+} = Astro.props;
+---
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    <img
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt={imageAlt}
+        class:list={[
+            "w-full aspect-video object-cover rounded-lg shadow-lg",
+            reverse && "lg:order-last",
+        ]}
+    />
+    <div>
+        <h3
+            class="text-3xl font-bold tracking-tight text-white"
+        >
+            {title}
+        </h3>
+        <p class="mt-4 text-lg text-neutral-300">
+            {description}
+        </p>
+        {
+            bullets.length > 0 && (
+                <ul class="mt-6 space-y-2 list-disc list-inside text-neutral-300">
+                    {bullets.map((bullet) => (
+                        <li>{bullet}</li>
+                    ))}
+                </ul>
+            )
+        }
+    </div>
+</div>

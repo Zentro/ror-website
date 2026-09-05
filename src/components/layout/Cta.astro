@@ -1,0 +1,84 @@
+---
+import type { ImageMetadata } from "astro";
+import Button from "../ui/Button.astro";
+
+interface Props {
+    /** Headline text shown on the left. */
+    title: string;
+    /** Optional supporting text shown under the title. */
+    subtitle?: string;
+    /** Call-to-action button label. */
+    buttonText: string;
+    /** Call-to-action button link. */
+    buttonHref: string;
+    /** Optional background image — blended with the primary brand color. When omitted, a subtle blueprint-grid pattern is shown instead. */
+    image?: ImageMetadata;
+    /** Optional astro-icon name for the button. */
+    buttonIcon?: string;
+}
+
+const {
+    title,
+    subtitle,
+    buttonText,
+    buttonHref,
+    image,
+    buttonIcon = "fa6-solid:download",
+} = Astro.props;
+---
+
+<section
+    class="relative bg-primary overflow-hidden"
+    style={image
+        ? `background-image:url(${image.src});background-repeat:no-repeat;background-position:right center;background-size:auto 100%;`
+        : undefined}
+>
+    {
+        image ? (
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent"
+                aria-hidden="true"
+            />
+        ) : (
+            <div class="cta-pattern absolute inset-0" aria-hidden="true" />
+        )
+    }
+    <div
+        class="relative px-4 mx-auto max-w-7xl py-16 lg:py-20 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
+    >
+        <div class="lg:max-w-2xl">
+            <h2
+                class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white"
+            >
+                {title}
+            </h2>
+            {subtitle && <p class="mt-4 text-lg text-white/90">{subtitle}</p>}
+        </div>
+        <Button
+            href={buttonHref}
+            variant="light"
+            size="lg"
+            icon={buttonIcon}
+            class="flex-shrink-0"
+        >
+            {buttonText}
+        </Button>
+    </div>
+</section>
+
+<style>
+    .cta-pattern {
+        background-image:
+            linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0.1) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.1) 1px,
+                transparent 1px
+            );
+        background-size: 32px 32px;
+    }
+</style>

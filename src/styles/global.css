@@ -1,0 +1,27 @@
+/* This file is a part of the Rigs of Rods Website
+ *
+ * Learn more at https://rigsofrods.org/
+ * This file is licensed under the MIT License.
+ *
+ * The inspiration for this website includes ... 
+ * The Godot Engine website: https://godotengine.org/ (card design, colors, etc.)
+ * The Blender website: https://www.blender.org/ (page layout, colors, etc.)
+ * The Rust programming language website: https://www.rust-lang.org/ (layout, colors, etc.)
+ * XenForo forum software: https://xenforo.com/ (used for the forums, mostly colors)
+ * ... and many others!
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* Rigs of Rods brand */
+  --color-primary: #226699;
+
+  /* Default sans font (loaded via Google Fonts in Layout.astro) */
+  --font-sans: "Maven Pro", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Hide Alpine x-cloak elements until Alpine initializes */
+[x-cloak] {
+  display: none !important;
+}

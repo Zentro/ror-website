@@ -1,0 +1,78 @@
+---
+import type { ImageMetadata } from "astro";
+import { Icon } from "astro-icon/components";
+
+interface HeroLink {
+    text: string;
+    href: string;
+}
+
+interface Props {
+    title: string;
+    subtitle: string;
+    /** Optional background image. When set, a top shadow overlay is added so the navbar stays readable. */
+    image?: ImageMetadata;
+    /** Vertical size of the hero. */
+    size?: "default" | "large";
+    /** Optional list of links rendered below the subtitle. */
+    links?: HeroLink[];
+}
+
+const { title, subtitle, image, size = "default", links = [] } = Astro.props;
+---
+
+<section
+    class:list={[
+        "relative bg-neutral-900 bg-cover bg-center",
+        size === "large" ? "py-32 lg:py-48" : "py-24 lg:py-32",
+    ]}
+    style={image ? `background-image:url(${image.src})` : undefined}
+>
+    {
+        /* Shadow overlay: darkest at top to keep the navbar readable, plus an
+        overall scrim so the white hero text stays legible over the image */
+    }
+    {
+        image && (
+            <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black/55"
+                aria-hidden="true"
+            />
+        )
+    }
+    <div class="relative px-4 mx-auto max-w-7xl">
+        <h1
+            class="mb-4 text-2xl font-extrabold tracking-tight leading-none text-white md:text-4xl lg:text-5xl"
+        >
+            {title}
+        </h1>
+        <p class="font-normal text-white text-xl lg:max-w-2xl">
+            {subtitle}
+        </p>
+        {
+            links.length > 0 && (
+                <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                    {links.map((link) => (
+                        <a
+                            href={link.href}
+                            class="inline-flex font-medium items-center text-blue-300 hover:underline"
+                        >
+                            {link.text}
+                            <Icon
+                                name="fa6-solid:arrow-right"
+                                class="w-3 h-3 ms-2.5 rtl:rotate-[270deg]"
+                            />
+                        </a>
+                    ))}
+                </div>
+            )
+        }
+        {
+            Astro.slots.has("default") && (
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <slot />
+                </div>
+            )
+        }
+    </div>
+</section>

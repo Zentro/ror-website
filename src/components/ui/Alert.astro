@@ -1,0 +1,46 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+    /** Color/style of the alert. */
+    variant?: "info" | "warning" | "danger" | "success";
+    /** Optional bold heading shown above the message. */
+    title?: string;
+    /** Override the default icon (astro-icon name). */
+    icon?: string;
+}
+
+const { variant = "info", title, icon } = Astro.props;
+
+const variants = {
+    info: "bg-blue-500/10 border-blue-500/40 text-blue-300",
+    warning: "bg-yellow-500/10 border-yellow-500/40 text-yellow-300",
+    danger: "bg-red-500/10 border-red-500/40 text-red-300",
+    success: "bg-green-500/10 border-green-500/40 text-green-300",
+};
+
+const defaultIcons = {
+    info: "fa6-solid:circle-info",
+    warning: "fa6-solid:triangle-exclamation",
+    danger: "fa6-solid:circle-exclamation",
+    success: "fa6-solid:circle-check",
+};
+
+const iconName = icon ?? defaultIcons[variant];
+---
+
+<div
+    role="alert"
+    class:list={[
+        "flex items-start gap-3 p-4 text-sm border rounded-lg",
+        variants[variant],
+    ]}
+>
+    <Icon name={iconName} class="mt-0.5 w-5 h-5 flex-shrink-0" />
+    <div>
+        {title && <h3 class="text-base font-semibold">{title}</h3>}
+        <div class:list={[title && "mt-1"]}>
+            <slot />
+        </div>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+    title: string;
+    href: string;
+    description: string;
+    date: string;
+    image: ImageMetadata;
+    imageAlt?: string;
+    /** Layout: "vertical" stacks the thumbnail on top, "horizontal" places it beside the text. */
+    orientation?: "vertical" | "horizontal";
+}
+
+const {
+    title,
+    href,
+    description,
+    date,
+    image,
+    imageAlt = "",
+    orientation = "vertical",
+} = Astro.props;
+
+const isVertical = orientation === "vertical";
+---
+
+<a
+    href={href}
+    class:list={[
+        "group flex",
+        isVertical ? "flex-col" : "flex-row gap-4 items-start",
+    ]}
+>
+    <img
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt={imageAlt}
+        class:list={[
+            "object-cover rounded-lg shadow-lg transition duration-200 group-hover:brightness-110 group-hover:shadow-xl",
+            isVertical
+                ? "w-full aspect-video"
+                : "w-40 h-28 flex-shrink-0",
+        ]}
+    />
+    <div class:list={[isVertical ? "pt-4" : "flex-1"]}>
+        <time class="text-sm text-neutral-400">
+            {date}
+        </time>
+        <h3
+            class:list={[
+                "mt-1 font-bold tracking-tight text-white",
+                isVertical ? "text-2xl" : "text-xl line-clamp-2",
+            ]}
+        >
+            {title}
+        </h3>
+        <p
+            class:list={[
+                "mt-2 text-neutral-300",
+                isVertical ? "line-clamp-3" : "line-clamp-2",
+            ]}
+        >
+            {description}
+        </p>
+    </div>
+</a>

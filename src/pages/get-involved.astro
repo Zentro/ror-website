@@ -1,89 +1,49 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import bgDodge from '../assets/background-dodge.jpg';
+import Layout from "../layouts/Layout.astro";
+import HeroComponent from "../components/layout/Hero.astro";
+import Card from "../components/ui/Card.astro";
 ---
 
 <Layout title="Get Involved | Rigs of Rods">
-  <div class="container get-involved">
-    <div
-      class="section-header"
-      style={`background-image: url(${bgDodge.src}); background-position: 70% 74%;`}
-    >
-      <div class="section-header-title">Get Involved</div>
-    </div>
-
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">The Rigs of Rods project</h5>
-        <p class="card-text">
-          Rigs of Rods is an open source project, meaning anyone can contribute. There are many ways to help contribute to the project, which involves many different skill sets apart from just coding.
-        </p>
-      </div>
-    </div>
-
-    <h4>Working with Code</h4>
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">Game development</h5>
-        <p class="card-text">
-          Rigs of Rods is coded in C++ and uses <a href="https://www.ogre3d.org/">OGRE</a> for its graphics library and <a href="https://github.com/ocornut/imgui">Dear ImGui</a> for its UI library. Please see the <a href="https://developer.rigsofrods.org">Developer Portal</a> for more information.
-        </p>
-        <h5 class="card-title">Game scripting</h5>
-        <p class="card-text">
-          Rigs of Rods uses <a href="https://en.wikipedia.org/wiki/AngelScript">AngelScript</a>, an easy to use scripting language.
-        </p>
-        <h5 class="card-title">Game tools</h5>
-        <p class="card-text">
-          We maintain several tools meant to ease the content creation process:
-          <ul>
-            <li><a href="https://forum.rigsofrods.org/resources/nodesnap-truckfile-editor.775/">nodeSnap: Truckfile editor</a> &mdash; our primary truckfile editor</li>
-            <li><a href="https://forum.rigsofrods.org/resources/blender-n-b-import-export-plugin.25/">Blender N/B Import/Export Plugin</a> &mdash; import and export truckfiles into Blender</li>
-            <li><a href="https://forum.rigsofrods.org/resources/blender-ror-truck-exporter.765/">Blender RoR Truck Exporter</a> &mdash; export a truckfile from Blender</li>
-          </ul>
-        </p>
-        <h5 class="card-title">Web development</h5>
-        <p class="card-text">
-          If you are familiar with JavaScript or HTML and CSS, any contributions are welcome. Please visit the <a href="https://docs.rigsofrods.org">docs page on website development.</a>
-        </p>
-      </div>
-    </div>
-
-    <h4>Non-Coding</h4>
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">Reporting issues</h5>
-        <p class="card-text">
-          Rigs of Rods is a large open-source project which means developers rely on users to report back issues they encounter directly to them. Reporting any issue, small or large, is an excellent contribution to the stability of the game.
-          <ul>
-            <li>Our code repository is hosted on GitHub, which means <a href="https://github.com/RigsOfRods/rigs-of-rods/issues">we keep track of issues there</a>. Please review our <a href="https://github.com/RigsOfRods/rigs-of-rods/blob/a1b0d551f89d34975777f6da2457d8c9a299b253/CONTRIBUTING.md#reporting-bugs">guide on opening an issue</a>.</li>
-            <li>Consider looking through other issues that haven&apos;t received as much attention.</li>
-          </ul>
-        </p>
-        <h5 class="card-title">Translations</h5>
-        <p class="card-text">
-          Rigs of Rods is played by people from all around the world, and the whole world doesn&apos;t speak just English. If you are a native speaker of a language other than English, your help would be greatly appreciated.
-        </p>
-        <a href="https://hosted.weblate.org/engage/rigs-of-rods/">
-          <img src="https://hosted.weblate.org/widgets/rigs-of-rods/-/287x66-black.png" alt="Translation status" />
-        </a><br /><br />
-        <h5 class="card-title">Documenting</h5>
-        <p class="card-text">
-          Adding and improving documentation is critical for Rigs of Rods as many beginners and experts rely on it to have the most update-to-date information possible. Please see on <a href="https://github.com/RigsOfRods/docs.rigsofrods.org">how to contribute</a>.
-        </p>
-      </div>
-    </div>
-  </div>
+    <HeroComponent
+        title="Get Involved"
+        subtitle="Be apart of an ambitious project brought to life by contributors worldwide."
+    />
+    <section>
+        <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card
+                    title="Development"
+                    footerLink={{ text: "Visit the Developer Portal", href: "#" }}
+                >
+                    Help build the simulator itself. Fix bugs, add features, and
+                    shape the future of Rigs of Rods alongside contributors from
+                    around the world.
+                </Card>
+                <Card
+                    title="Documentation"
+                    footerLink={{ text: "Read the Contributing Guide", href: "#" }}
+                >
+                    Write and improve guides, tutorials, and reference material
+                    so players and modders can get the most out of the game.
+                </Card>
+                <Card
+                    title="Translations"
+                    footerLink={{ text: "Translate on Weblate", href: "#" }}
+                >
+                    Help bring Rigs of Rods to a global audience by translating
+                    the game and website into your language.
+                </Card>
+                <Card title="Non-Coding">
+                    There are plenty of ways to contribute without writing code:
+                    <ul class="mt-3 space-y-2 list-disc list-inside">
+                        <li>Report bugs and other issues</li>
+                        <li>Propose and discuss ideas</li>
+                        <li>Test development versions</li>
+                        <li>Test and discuss pull requests</li>
+                    </ul>
+                </Card>
+            </div>
+        </div>
+    </section>
 </Layout>
-
-<style lang="scss">
-  .get-involved {
-    h4 {
-      font-weight: bold;
-    }
-
-    .card {
-      background-color: #262626;
-      margin-bottom: 20px;
-    }
-  }
-</style>

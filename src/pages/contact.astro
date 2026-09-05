@@ -1,0 +1,134 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroComponent from "../components/layout/Hero.astro";
+import heroBg from "../assets/banner2.png";
+---
+
+<Layout
+    title="Contact | Rigs of Rods"
+    description="Get in touch with the Rigs of Rods team — report a security vulnerability, request account removal, or send a general inquiry."
+>
+    <HeroComponent
+        title="Contact Us"
+        subtitle="Below are the ways to reach the Rigs of Rods team for specific matters."
+        image={heroBg}
+        size="large"
+    />
+
+    <section>
+        <div class="py-12 px-4 mx-auto max-w-3xl sm:py-16 lg:px-6">
+            <div class="space-y-12">
+                <!-- Security vulnerabilities -->
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">
+                        Reporting security vulnerabilities
+                    </h2>
+                    <div class="mt-4 space-y-4 text-neutral-300">
+                        <p>
+                            If you've found a security vulnerability in Rigs of
+                            Rods, the website, the mod repository, or any of our
+                            services, please do not create a public GitHub issue
+                            or post about it on the forum or Discord, as these
+                            are visible to everyone.
+                        </p>
+                        <p>
+                            Instead, report it privately by emailing <a
+                                href="mailto:security@rigsofrods.org"
+                                class="text-blue-300 hover:underline"
+                                >security@rigsofrods.org</a
+                            >. Please include steps to reproduce, affected
+                            versions or URLs, and the potential impact, and give
+                            us reasonable time to respond before any public
+                            disclosure.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Account removal -->
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">
+                        Account removal
+                    </h2>
+                    <div class="mt-4 space-y-4 text-neutral-300">
+                        <p>
+                            You can request the removal of your account and
+                            associated personal data. A single account covers
+                            both the community forum and the mod repository, so
+                            one request removes access to both. Email <a
+                                href="mailto:account@rigsofrods.org"
+                                class="text-blue-300 hover:underline"
+                                >account@rigsofrods.org</a
+                            > from the address associated with your account and
+                            include your username.
+                        </p>
+                        <p>
+                            Account removal is permanent. Content you've
+                            contributed, such as forum posts or uploaded mods,
+                            may be retained or anonymized to preserve
+                            discussions and downloads for the rest of the
+                            community.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Abuse & conduct -->
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">
+                        Reporting abuse
+                    </h2>
+                    <div class="mt-4 space-y-4 text-neutral-300">
+                        <p>
+                            If you've witnessed harassment, spam, illegal or
+                            infringing content, or other behavior that breaks
+                            our Code of Conduct, please let us know. Reports can
+                            be made confidentially and are handled by the
+                            moderation team.
+                        </p>
+                        <p>
+                            Email <a
+                                href="mailto:abuse@rigsofrods.org"
+                                class="text-blue-300 hover:underline"
+                                >abuse@rigsofrods.org</a
+                            > with a description of the issue and any links,
+                            usernames, or screenshots that help us investigate.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- General inquiries -->
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">
+                        General inquiries
+                    </h2>
+                    <div class="mt-4 space-y-4 text-neutral-300">
+                        <p>
+                            For business, media, or other general matters, email <a
+                                href="mailto:info@rigsofrods.org"
+                                class="text-blue-300 hover:underline"
+                                >info@rigsofrods.org</a
+                            >.
+                        </p>
+                        <p>
+                            This address is <strong class="text-white"
+                                >not for game support</strong
+                            >. Requests for help with playing, installing, or
+                            troubleshooting the game will be ignored and
+                            redirected to the community. For support, please use
+                            the <a
+                                href="https://forum.rigsofrods.org"
+                                class="text-blue-300 hover:underline"
+                                target="_blank"
+                                rel="noopener">community forum</a
+                            > or the <a
+                                href="https://discord.gg/rigsofrods"
+                                class="text-blue-300 hover:underline"
+                                target="_blank"
+                                rel="noopener">Discord server</a
+                            >.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</Layout>

@@ -1,0 +1,99 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroComponent from "../components/layout/Hero.astro";
+import Card from "../components/ui/Card.astro";
+import heroBg from "../assets/banner2.png";
+import forumImg from "../assets/forum.png";
+import discordImg from "../assets/discord.png";
+import redditImg from "../assets/reddit.png";
+import simMonstersImg from "../assets/sim-monsters.png";
+---
+
+<Layout title="Community | Rigs of Rods">
+    <HeroComponent
+        title="Community"
+        subtitle="Join the forums, share your mods, and connect with players from around the world."
+        image={heroBg}
+        size="large"
+        links={[
+            { text: "Read the Community Guidelines", href: "#" },
+            { text: "Read the Code of Conduct", href: "#" },
+        ]}
+    />
+    <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6 space-y-12">
+        <section>
+            <div class="max-w-screen-md mb-6">
+                <h2
+                    class="text-4xl tracking-tight font-extrabold text-white"
+                >
+                    Official communities
+                </h2>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <Card
+                    title="Rigs of Rods Forums"
+                    href="#"
+                    image={forumImg}
+                    imageAlt="Rigs of Rods Forums"
+                >
+                    The forums is the go-to for technical support, sharing work,
+                    and providing help to other users.
+                </Card>
+                <Card
+                    title="Community Discord"
+                    href="#"
+                    image={discordImg}
+                    imageAlt="Community Discord"
+                >
+                    A place to chat with other players.
+                </Card>
+                <Card
+                    title="Reddit"
+                    href="#"
+                    image={redditImg}
+                    imageAlt="Reddit"
+                >
+                    Share your experiences with others.
+                </Card>
+            </div>
+        </section>
+        <section>
+            <div class="max-w-screen-md mb-6">
+                <h2
+                    class="text-4xl tracking-tight font-extrabold text-white"
+                >
+                    Official social media
+                </h2>
+            </div>
+            <div class="grid grid-cols-4 gap-4">
+                <Card title="X (Twitter)" href="#">
+                    Follow us for the latest news and announcements.
+                </Card>
+                <Card title="YouTube" href="#">
+                    Watch trailers, showcases, and community highlights.
+                </Card>
+                <Card title="Fosstodon" href="#">
+                    Find us on the fediverse for updates and discussion.
+                </Card>
+                <Card title="Instagram" href="#">
+                    See screenshots and clips from the community.
+                </Card>
+            </div>
+        </section>
+        <section>
+            <div class="max-w-screen-md mb-6">
+                <h2
+                    class="text-4xl tracking-tight font-extrabold text-white"
+                >
+                    User groups
+                </h2>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <Card title="Sim-Monsters.com" href="https://sim-monsters.com" image={simMonstersImg} imageAlt="Sim-Monsters.com">
+                    A community dedicated to monster truck content for Rigs of
+                    Rods.
+                </Card>
+            </div>
+        </section>
+    </div>
+</Layout>

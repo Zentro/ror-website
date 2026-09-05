@@ -1,0 +1,173 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroComponent from "../components/layout/Hero.astro";
+import Card from "../components/ui/Card.astro";
+import Button from "../components/ui/Button.astro";
+import Faq from "../components/ui/Faq.astro";
+import { Icon } from "astro-icon/components";
+import heroBg from "../assets/banner.png";
+// Placeholder — swap for the transparent character illustration.
+import character from "../assets/RoR_Logo.png";
+
+const supports = [
+    {
+        icon: "fa6-solid:server",
+        title: "Hosting",
+        text: "A bulk of the money goes to paying for hosting for the website, forums, and other services that keep the project running.",
+    },
+    {
+        icon: "fa6-solid:comments",
+        title: "Forum software",
+        text: "Licensing and upkeep for the community forums where players gather.",
+    },
+    {
+        icon: "fa6-solid:gear",
+        title: "Project costs",
+        text: "Domains, tooling, and the other day-to-day costs of running the project.",
+    },
+];
+---
+
+<Layout
+    title="Donate | Rigs of Rods"
+    description="Support Rigs of Rods, a free and open-source vehicle simulator maintained by volunteers. Donations are managed through SPI, Inc. and are tax-deductible in the US."
+>
+    <HeroComponent
+        title="Donate"
+        subtitle="Donate and support Rigs of Rods. Help keep an ambitious, fully free, and community-driven project running. Small or large, every donation helps."
+        image={heroBg}
+        size="large"
+    />
+
+    <!-- Main donation area: character + donate card -->
+    <section>
+        <div class="py-12 px-4 mx-auto max-w-screen-xl sm:py-20 lg:px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <img
+                        src={character.src}
+                        alt=""
+                        class="max-h-80 w-auto object-contain"
+                    />
+                </div>
+                <Card title="One-Time or Recurring Donations">
+                    Rigs of Rods is a free, open-source project maintained by
+                    volunteers. Every contribution, no matter the size, helps
+                    keep the project running.
+                    
+                    Donate directly through PayPal; both
+                    one-time or recurring donations are accepted.
+                    <Button
+                        slot="footer"
+                        href="#"
+                        variant="paypal"
+                        size="lg"
+                        icon="fa6-brands:paypal"
+                        class="w-full"
+                    >
+                        Donate with PayPal
+                    </Button>
+                </Card>
+            </div>
+        </div>
+    </section>
+
+    <!-- What donations support -->
+    <section class="bg-neutral-900">
+        <div class="py-12 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <h2
+                class="text-3xl font-bold tracking-tight text-center text-white"
+            >
+                Where does your money go?
+            </h2>
+            <div class="mt-10 grid gap-8 sm:grid-cols-3">
+                {
+                    supports.map((item) => (
+                        <div class="text-center">
+                            <Icon
+                                name={item.icon}
+                                class="w-10 h-10 mx-auto text-blue-300"
+                            />
+                            <h3 class="mt-4 text-xl font-bold text-white">
+                                {item.title}
+                            </h3>
+                            <p class="mt-2 text-neutral-300">
+                                {item.text}
+                            </p>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust / nonprofit info -->
+    <section>
+        <div class="py-12 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <div
+                class="max-w-3xl mx-auto text-center space-y-6 text-lg text-neutral-300"
+            >
+                <p>
+                    All Rigs of Rods assets and donations are managed through
+                    Software in the Public Interest, Inc. (SPI, Inc.), a
+                    501(c)(3) non-profit organization. Because of SPI's nonprofit
+                    status, donations are tax-deductible in the United States.
+                </p>
+                <p>
+                    All funds are tracked transparently and reported by SPI's
+                    treasurer on the <a
+                        href="#"
+                        class="text-blue-300 hover:underline"
+                        >treasurer's website</a
+                    >.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-neutral-900">
+        <div class="py-12 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+            <h2
+                class="text-3xl font-bold tracking-tight text-center text-white"
+            >
+                Frequently asked questions
+            </h2>
+            <div class="mt-10 max-w-3xl mx-auto">
+                <Faq question="Can I donate hardware or services?">
+                    <p>
+                        Yes. To donate hardware or services, please get in touch
+                        first by emailing <a
+                            href="mailto:comptroller@rigsofrods.org"
+                            class="text-blue-300 hover:underline"
+                            >comptroller@rigsofrods.org</a
+                        > or by reaching SPI's treasurer through the <a
+                            href="#"
+                            class="text-blue-300 hover:underline"
+                            >treasurer's website</a
+                        >.
+                    </p>
+                </Faq>
+                <Faq question="Can I make a money transfer?">
+                    <p>
+                        Yes. You can make a direct money transfer to <a
+                            href="https://www.spi-inc.org/"
+                            class="text-blue-300 hover:underline"
+                            target="_blank"
+                            rel="noopener">SPI</a
+                        >. See SPI's website for the transfer details.
+                    </p>
+                </Faq>
+                <Faq question="Can I donate via Zelle?">
+                    <p>
+                        Yes. Donations via Zelle are accepted. When sending
+                        funds, be sure to mark the project <strong
+                            >Rigs of Rods</strong
+                        > in the Reason field so your donation is allocated to
+                        us.
+                    </p>
+                </Faq>
+            </div>
+        </div>
+    </section>
+</Layout>
